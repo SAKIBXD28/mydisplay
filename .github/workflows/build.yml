@@ -1,24 +1,29 @@
 name: Build My App
 on: [push, workflow_dispatch]
+
 jobs:
   windows:
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: rust-display-app
     steps:
       - uses: actions/checkout@v4
       - name: Install Rust
         run: rustup target add x86_64-pc-windows-msvc
       - name: Build EXE
-        # This builds the app regardless of folder name
-        run: cargo build --release --target x86_64-pc-windows-msvc --manifest-path rust-display-app/rhost/Cargo.toml
+        run: cargo build --release --target x86_64-pc-windows-msvc --manifest-path rhost/Cargo.toml
       - name: Save EXE
         uses: actions/upload-artifact@v4
         with:
           name: windows-host-exe
-          # Smart Path: searches all folders for rhost.exe
-          path: "**/release/rhost.exe"
+          path: rust-display-app/target/x86_64-pc-windows-msvc/release/rhost.exe
 
   android:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust-display-app
     steps:
       - uses: actions/checkout@v4
       - name: Install Rust Android
@@ -31,10 +36,12 @@ jobs:
       - name: Install cargo-apk
         run: cargo install cargo-apk
       - name: Build APK
-        run: cargo apk build --release --manifest-path rust-display-app/rclient/Cargo.toml
+        run: cargo apk build --release --manifest-path rclient/Cargo.toml
       - name: Save APK
         uses: actions/upload-artifact@v4
         with:
+          name: android-client-apk
+          path: rust-display-app/target/release/apk/rclient.apk
           name: android-client-apk
           # Smart Path: searches all folders for the .apk
           path: "**/*.apk"
