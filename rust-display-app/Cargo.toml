@@ -1,0 +1,3 @@
+[workspace]
+members = ["rhost", "rclient"]
+resolver = "2"

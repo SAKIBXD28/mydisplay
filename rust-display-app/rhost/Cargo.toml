@@ -1,0 +1,10 @@
+[package]
+name = "rhost"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+tokio = { version = "1.35", features = ["full"] }
+windows = { version = "0.52", features = ["Win32_Foundation", "Win32_Graphics_Direct3D11", "Win32_Graphics_Dxgi", "Win32_UI_Input_KeyboardAndMouse"] }
+image = { version = "0.24", default-features = false, features = ["jpeg"] }
+serde = { version = "1.0", features = ["derive"] }
+bincode = "1.3"

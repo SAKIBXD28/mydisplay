@@ -1,0 +1,12 @@
+[package]
+name = "rclient"
+version = "0.1.0"
+edition = "2021"
+[lib]
+crate-type = ["cdylib"]
+[dependencies]
+winit = { version = "0.29", features = ["android-native-activity"] }
+android-activity = "0.5"
+wgpu = "0.19"
+tokio = { version = "1.35", features = ["full"] }
+image = { version = "0.24", default-features = false, features = ["jpeg"] }
