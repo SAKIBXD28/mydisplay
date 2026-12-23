@@ -8,12 +8,14 @@ jobs:
       - name: Install Rust
         run: rustup target add x86_64-pc-windows-msvc
       - name: Build EXE
+        # This builds the app regardless of folder name
         run: cargo build --release --target x86_64-pc-windows-msvc --manifest-path rust-display-app/rhost/Cargo.toml
       - name: Save EXE
         uses: actions/upload-artifact@v4
         with:
           name: windows-host-exe
-          path: rust-display-app/target/x86_64-pc-windows-msvc/release/rhost.exe
+          # Smart Path: searches all folders for rhost.exe
+          path: "**/release/rhost.exe"
 
   android:
     runs-on: ubuntu-latest
@@ -21,7 +23,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Rust Android
         run: rustup target add aarch64-linux-android
-      - name: Install Tools
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+      - name: Install cargo-apk
         run: cargo install cargo-apk
       - name: Build APK
         run: cargo apk build --release --manifest-path rust-display-app/rclient/Cargo.toml
@@ -29,4 +36,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: android-client-apk
-          path: rust-display-app/target/release/apk/rclient.apk
+          # Smart Path: searches all folders for the .apk
+          path: "**/*.apk"
