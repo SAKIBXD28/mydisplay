@@ -8,12 +8,12 @@ jobs:
       - name: Install Rust
         run: rustup target add x86_64-pc-windows-msvc
       - name: Build EXE
-        run: cargo build --release --manifest-path rhost/Cargo.toml
+        run: cargo build --release --manifest-path rust-display-app/rhost/Cargo.toml
       - name: Save EXE
         uses: actions/upload-artifact@v4
         with:
           name: windows-host-exe
-          path: rhost/target/release/rhost.exe
+          path: rust-display-app/rhost/target/release/rhost.exe
 
   android:
     runs-on: ubuntu-latest
@@ -24,9 +24,9 @@ jobs:
       - name: Install Tools
         run: cargo install cargo-apk
       - name: Build APK
-        run: cargo apk build --release --manifest-path rclient/Cargo.toml
+        run: cargo apk build --release --manifest-path rust-display-app/rclient/Cargo.toml
       - name: Save APK
         uses: actions/upload-artifact@v4
         with:
           name: android-client-apk
-          path: rclient/target/release/apk/rclient.apk
+          path: rust-display-app/rclient/target/release/apk/rclient.apk
