@@ -16,6 +16,3 @@ image = { version = "0.24", default-features = false, features = ["jpeg"] }
 [package.metadata.android]
 package = "com.rustdisplay.app"
 label = "RustDisplay"
-
-[package.metadata.android.signing.debug]
-# This tells cargo-apk to automatically use a built-in test signature for building
