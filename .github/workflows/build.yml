@@ -29,7 +29,7 @@ jobs:
       - name: Install cargo-apk
         run: cargo install cargo-apk
       - name: Build APK
-        run: cargo apk build --release --manifest-path rust-display-app/Cargo.toml
+        run: cargo apk build --release --manifest-path rust-display-app/rclient/Cargo.toml
       - name: Save APK
         uses: actions/upload-artifact@v4
         with:
