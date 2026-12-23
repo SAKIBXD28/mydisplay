@@ -16,5 +16,5 @@ image = { version = "0.24", default-features = false, features = ["jpeg"] }
 [package.metadata.android]
 package = "com.rustdisplay.app"
 label = "RustDisplay"
+min_sdk_version = 24
 target_sdk_version = 34
-compile_sdk_version = 34
