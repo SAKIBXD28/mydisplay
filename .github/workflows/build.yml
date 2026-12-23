@@ -1,5 +1,6 @@
 name: Build My App
 on: [push, workflow_dispatch]
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -7,13 +8,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Rust
         run: rustup target add x86_64-pc-windows-msvc
-      - name: Build Windows Host
-        run: cargo build --release -p rhost --manifest-path rust-display-app/Cargo.toml
+      - name: Build Windows
+        # We go into the rhost folder and build it as a standalone app
+        working-directory: rust-display-app/rhost
+        run: cargo build --release --target x86_64-pc-windows-msvc
       - name: Save EXE
         uses: actions/upload-artifact@v4
         with:
           name: windows-host-exe
-          path: "rust-display-app/target/release/rhost.exe"
+          path: "**/target/x86_64-pc-windows-msvc/release/rhost.exe"
 
   android:
     runs-on: ubuntu-latest
@@ -28,10 +31,12 @@ jobs:
           java-version: '17'
       - name: Install cargo-apk
         run: cargo install cargo-apk
-      - name: Build Android Client
-        run: cargo apk build --release -p rclient --manifest-path rust-display-app/Cargo.toml
+      - name: Build Android
+        # We go into the rclient folder and build it as a standalone app
+        working-directory: rust-display-app/rclient
+        run: cargo apk build --release
       - name: Save APK
         uses: actions/upload-artifact@v4
         with:
           name: android-client-apk
-          path: "rust-display-app/target/release/apk/rclient.apk"
+          path: "**/target/release/apk/*.apk"
