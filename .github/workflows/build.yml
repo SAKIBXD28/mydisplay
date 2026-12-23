@@ -32,8 +32,7 @@ jobs:
         run: cargo install cargo-apk
       - name: Build Android
         working-directory: rust-display-app/rclient
-        # Added --target-sdk 34 here to fix the Platform 30 error:
-        run: cargo apk build --release --target-sdk 34
+        run: cargo apk build --release
       - name: Save APK
         uses: actions/upload-artifact@v4
         with:
